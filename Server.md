@@ -9,7 +9,7 @@ Creates and returns a new Server instance.
 
 ## Methods
 ### `:on(route, method[, ...middleware], handler)`
-Registers a listener for a specific route and HTTP-style method (e.g., "GET", "POST"). You can chain middleware using next, see middleware page for more information.
+Registers a listener for a specific route and HTTP-style method (e.g., "GET", "POST"). You can chain middleware using next, see [middleware](https://github.com/txch0/oc-express/wiki/Middleware#listener-middleware) page for more information.
 ```lua
 app:on("/status", "GET", function(req, res)
   res:Send({ status = "OK" })
