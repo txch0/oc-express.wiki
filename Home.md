@@ -15,9 +15,9 @@ The following example demonstrates a very basic OCExpress application, which wil
 local express = require("express")
 
 local server = express.Server()
-server:Use(express.LuaSerializer)
+server:use(express.LuaSerializer)
 
-server:On("/test", "GET", function (req, res)
+server:on("/test", "GET", function (req, res)
     print("Test received from " .. req.agent.address)
 
     res.send({
@@ -25,5 +25,5 @@ server:On("/test", "GET", function (req, res)
     })
 end)
 
-server:Listen(8000)
+server:listen(433)
 ```
