@@ -27,3 +27,21 @@ end)
 
 server:listen(433)
 ```
+
+## Best Practices
+### LuaSerializer
+The `LuaSerializer` middleware is extremely useful for the majority of express applications. It will automatically un-serialize all headers and bodies from requests, using OpenComputers' serialization API, as well as serializing any information sent via the Response object.
+
+**This is essential if you are using serialized tables for requests.**
+
+Implementing the `LuaSerializer` is extremely simple, after initialising the Server object, add the following code:
+```lua
+server:use(express.LuaSerializer)
+```
+
+If you are only serializing the request or response, and not both, there are two variations of the `LuaSerializer` middleware: `LuaSerializerRequestsOnly` and `LuaSerializerResponseOnly`. They are implemented in the same way:
+
+```lua
+server:use(express.LuaSerializerRequestsOnly)
+server:use(express.LuaSerializerResponseOnly)
+```
