@@ -41,15 +41,15 @@ An example of global middleware is the `express.LuaSerializer` middleware, provi
 
 ```lua
 express.LuaSerializer = function (req, res)
-    req.headers = serialization.unserialize(v.headers)
-    req.body = serialization.unserialize(v.body)
+    req.headers = serialization.unserialize(req.headers)
+    req.body = serialization.unserialize(req.body)
 
     function res:send(...)  
         if self.__sent then return false end
         self.vargs = ...
 
         local serializedArgs = {}
-        for _, arg in pairs({v.vargs}) do
+        for _, arg in pairs({self.vargs}) do
             if type(arg) == "table" then
                 table.insert(serializedArgs, serialization.serialize(arg))
             else
