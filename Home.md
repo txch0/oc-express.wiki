@@ -15,7 +15,7 @@ The following example demonstrates a very basic OCExpress application, which wil
 local express = require("express")
 
 local server = express.Server()
-server.use(express.LuaSerializer)
+server:Use(express.LuaSerializer)
 
 server:On("/test", "GET", function (req, res)
     print("Test received from " .. req.agent.address)
