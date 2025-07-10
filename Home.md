@@ -3,7 +3,7 @@ OCExpress is a lightweight Lua-based framework designed for the OpenComputers Mi
 
 ## Installation
 ```
-wget test https://raw.githubusercontent.com/txch0/oc-express/refs/heads/main/express-server.lua
+wget -f https://raw.githubusercontent.com/txch0/oc-express/refs/heads/main/express-server.lua express.lua
 ```
 Requires a network card to install. It is recommended to install OCExpress into one of the following directories (for openOS):
 - `/usr/lib`
